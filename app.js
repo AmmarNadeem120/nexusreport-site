@@ -368,7 +368,44 @@
     }
   }
 
+
+  function eventRowHtml(ev, includeDetails) {
+    const href = ev.url || "/events/";
+    const ext = isExternal(href) ? ' target="_blank" rel="noopener noreferrer"' : "";
+    const detailsHtml = includeDetails
+      ? '<p class="event-details">' + esc(val(ev.details, "null")) + "</p>"
+      : "";
+    return (
+      '<li class="event-row">' +
+      '<div class="event-date-badge" aria-hidden="true">' +
+      '<span class="event-month">' + esc(val(ev.month, "null")) + "</span>" +
+      '<span class="event-day">' + esc(val(ev.day, "--")) + "</span>" +
+      "</div>" +
+      '<div class="event-info">' +
+      '<div class="event-location">' + esc(val(ev.location, "null")) + "</div>" +
+      '<a class="event-title" href="' + esc(href) + '"' + ext + ">" + esc(val(ev.title, "null")) + "</a>" +
+      detailsHtml +
+      "</div>" +
+      "</li>"
+    );
+  }
+
+  function renderEvents() {
+    const list = data.events || [];
+    const railSlot = document.getElementById("rail-events-list");
+    if (railSlot) {
+      railSlot.innerHTML = list.slice(0, 3).map(function (ev) { return eventRowHtml(ev, false); }).join("");
+    }
+    const archiveSlot = document.getElementById("archive-events-list");
+    if (archiveSlot) {
+      archiveSlot.innerHTML = list.length
+        ? list.map(function (ev) { return eventRowHtml(ev, true); }).join("")
+        : '<li class="empty-state">No upcoming events listed yet.</li>';
+    }
+  }
+
   renderSharedChrome();
+  renderEvents();
   initListingPages();
   initArticlePage();
 })();

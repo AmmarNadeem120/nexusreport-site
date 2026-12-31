@@ -136,6 +136,12 @@ window.NEXUS_DATA = {
     }
   ],
 
+  events: [
+    { month: null, day: null, location: null, title: null, details: null, url: null },
+    { month: null, day: null, location: null, title: null, details: null, url: null },
+    { month: null, day: null, location: null, title: null, details: null, url: null }
+  ],
+
   headlines: [
     { topic: null, time: null, title: null, url: null },
     { topic: null, time: null, title: null, url: null },
