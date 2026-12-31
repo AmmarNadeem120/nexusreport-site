@@ -981,3 +981,132 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* Active Navigation State */
+.primary-nav a.is-current,
+.mobile-drawer-nav a.is-current {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.topics-tag {
+  text-decoration: none;
+}
+
+/* Subpage Banner & Layouts */
+.page-banner {
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+  padding: 28px 0 32px;
+}
+
+.page-title {
+  margin: 8px 0 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.page-subtitle {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.dispatches-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.topics-directory {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.topic-card-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 16px;
+  background: #ffffff;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.topic-card-btn:hover,
+.topic-card-btn:focus-visible {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.topic-card-btn.is-active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #ffffff;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.about-copy {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.hosts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.host-block {
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.host-name {
+  margin: 0 0 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+@media (max-width: 1020px) {
+  .dispatches-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .dispatches-grid-3,
+  .hosts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-title {
+    font-size: 1.65rem;
+  }
+}

@@ -4,25 +4,110 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Not Found - The Nexus Report</title>
+  <meta name="description" content="The Nexus Report, hosted by Evan and Ammar.">
   <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
+<body data-page="404">
   <header class="masthead">
     <div class="wrap masthead-inner">
-      <a class="brand-link" href="/">
-        <span class="brand-logo-slot" data-logo-slot aria-label="Logo placeholder">LOGO</span>
-        <span class="brand-wordmark">
-          <span class="brand-title">The Nexus Report</span>
-          <span class="brand-sub">Hosted by Evan and Ammar</span>
-        </span>
-      </a>
+      <div class="brand-group">
+        <a class="brand-link" href="/">
+          <span class="brand-logo-slot" data-logo-slot aria-label="Logo placeholder">LOGO</span>
+          <span class="brand-wordmark">
+            <span class="brand-title">The Nexus Report</span>
+            <span class="brand-sub">Hosted by Evan and Ammar</span>
+          </span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="/dispatches/">Dispatches</a>
+          <a href="/videos/">Videos</a>
+          <a href="/topics/">Topics</a>
+          <a href="/about/">About</a>
+        </nav>
+      </div>
+
+      <div class="masthead-actions">
+        <a class="btn btn-red" data-substack-link href="https://substack.com/" target="_blank" rel="noopener noreferrer">Substack</a>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="6" y2="6"></line>
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
-  <main class="article-wrap">
-    <div class="story-meta"><span class="kicker">404</span></div>
-    <h1 class="article-title">Page Not Found</h1>
-    <p class="article-deck">The page you requested could not be found on nexusreport.org.</p>
-    <a class="btn btn-red" href="/">Return to Front Page</a>
+
+  <div id="mobile-drawer" class="mobile-drawer">
+    <nav class="mobile-drawer-nav" aria-label="Mobile Navigation">
+      <a href="/dispatches/">Dispatches</a>
+      <a href="/videos/">Videos</a>
+      <a href="/topics/">Topics</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+
+  <div class="platform-bar">
+    <div class="wrap platform-inner">
+      <span class="platform-label">Follow &amp; Watch</span>
+      <div id="platform-links" class="platform-links"></div>
+    </div>
+  </div>
+
+  <main>
+    <div class="article-wrap">
+      <div class="story-meta"><span class="kicker">404</span></div>
+      <h1 class="article-title">Page Not Found</h1>
+      <p class="article-deck">The page you requested could not be found on nexusreport.org.</p>
+      <a class="btn btn-red" href="/">Return to Front Page</a>
+    </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="/">
+            <span class="brand-logo-slot" data-logo-slot aria-label="Logo placeholder">LOGO</span>
+            <span class="brand-wordmark">
+              <span class="brand-title">The Nexus Report</span>
+              <span class="brand-sub">Hosted by Evan and Ammar</span>
+            </span>
+          </a>
+          <p class="footer-copy">
+            The Nexus Report, hosted by Evan and Ammar.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Sections</h3>
+          <ul class="footer-list">
+            <li><a href="/">Front Page</a></li>
+            <li><a href="/dispatches/">Dispatches</a></li>
+            <li><a href="/videos/">Videos</a></li>
+            <li><a href="/topics/">Topics</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Platforms &amp; Contact</h3>
+          <ul id="footer-socials" class="footer-list"></ul>
+          <p style="margin:12px 0 0;font-size:0.86rem;">
+            <a href="mailto:media@nexusreport.org" style="color:#ffffff;font-weight:700;text-decoration:none;">media@nexusreport.org</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>The Nexus Report</span>
+        <span>nexusreport.org</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/data/site-data.js"></script>
+  <script src="/app.js"></script>
 </body>
 </html>
