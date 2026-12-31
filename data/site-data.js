@@ -14,8 +14,7 @@ window.NEXUS_DATA = {
       { id: "substack", label: "Substack", url: "https://substack.com/" },
       { id: "x", label: "X", url: "https://x.com/" },
       { id: "instagram", label: "Instagram", url: "https://www.instagram.com/" },
-      { id: "tiktok", label: "TikTok", url: "https://www.tiktok.com/" },
-      { id: "rss", label: "RSS", url: "/rss.xml" }
+      { id: "tiktok", label: "TikTok", url: "https://www.tiktok.com/" }
     ]
   },
 
