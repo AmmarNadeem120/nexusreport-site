@@ -502,7 +502,7 @@ a {
 }
 
 .lead-summary {
-  margin: 0 0 18px;
+  margin: 0;
   font-size: 1.04rem;
   line-height: 1.6;
   color: var(--ink-soft);

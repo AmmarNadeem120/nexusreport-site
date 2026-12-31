@@ -238,10 +238,6 @@
             "</div>" +
             '<h1 class="lead-headline"><a href="' + esc(leadHref) + '">' + esc(val(lead.title, "null")) + "</a></h1>" +
             '<p class="lead-summary">' + esc(val(lead.summary, "null")) + "</p>" +
-            '<div class="action-row">' +
-            '<a class="btn btn-red" href="' + esc(leadHref) + '">Read Dispatch</a>' +
-            '<a class="btn btn-outline" href="' + esc(lead.substackUrl || data.config.substackUrl) + '" target="_blank" rel="noopener noreferrer">Substack ' + ICONS.external + "</a>" +
-            "</div>" +
             "</article>";
 
           dispatchesSlot.innerHTML = rest.map(dispatchCardHtml).join("");
