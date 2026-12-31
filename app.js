@@ -2,7 +2,6 @@
   const data = window.NEXUS_DATA;
   if (!data) return;
 
-  // Lucide-standard 24x24 icon paths for platform & UI controls
   const ICONS = {
     youtube: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>',
     substack: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16"/><path d="M4 8h16"/><path d="M4 12h16v9l-8-4.5L4 21v-9Z"/></svg>',
@@ -22,15 +21,19 @@
       .replace(/"/g, "&quot;");
   }
 
+  function val(v, fallback) {
+    return v === null || v === undefined || v === "" ? (fallback || "null") : v;
+  }
+
   function isExternal(url) {
-    return /^https?:///i.test(url);
+    return /^https?:///i.test(url || "");
   }
 
   function videoThumb(v) {
     if (v.youtubeId) {
       return "https://i.ytimg.com/vi/" + encodeURIComponent(v.youtubeId) + "/hqdefault.jpg";
     }
-    return v.thumbnail;
+    return v.thumbnail || "/assets/images/placeholder-video.png";
   }
 
   function videoHref(v) {
@@ -40,8 +43,15 @@
     return v.url || data.config.youtubeUrl;
   }
 
-  // Hydrate shared masthead / platform strip / footer links
   function renderSharedChrome() {
+    if (data.config.logoUrl) {
+      document.querySelectorAll("[data-logo-slot]").forEach(function (slot) {
+        slot.classList.add("has-logo");
+        slot.innerHTML =
+          '<img src="' + esc(data.config.logoUrl) + '" alt="' + esc(data.config.name) + ' logo">';
+      });
+    }
+
     const platformLinks = document.getElementById("platform-links");
     if (platformLinks) {
       platformLinks.innerHTML = data.config.socials
@@ -80,7 +90,6 @@
       el.setAttribute("href", data.config.youtubeUrl);
     });
 
-    // Mobile nav toggle
     const menuBtn = document.getElementById("menu-toggle");
     const drawer = document.getElementById("mobile-drawer");
     if (menuBtn && drawer) {
@@ -91,7 +100,6 @@
     }
   }
 
-  // Front Page Rendering
   function initFrontPage() {
     const leadSlot = document.getElementById("lead-story-slot");
     const dispatchesSlot = document.getElementById("dispatches-grid");
@@ -107,7 +115,7 @@
       const topicOk = activeTopic === "All" || item.topic === activeTopic;
       if (!topicOk) return false;
       if (!query) return true;
-      const hay = (item.title + " " + (item.summary || "") + " " + item.topic).toLowerCase();
+      const hay = [item.title, item.summary, item.topic].filter(Boolean).join(" ").toLowerCase();
       return hay.indexOf(query) !== -1;
     }
 
@@ -172,26 +180,24 @@
           '"><img src="' +
           esc(lead.image) +
           '" alt="' +
-          esc(lead.imageAlt) +
+          esc(lead.imageAlt || "Lead story image") +
           '"></a>' +
           '<div class="story-meta">' +
           '<span class="kicker">' +
-          esc(lead.topic) +
+          esc(val(lead.topic, "null")) +
           "</span>" +
           '<span class="meta-sep">/</span>' +
           '<span class="meta-date">' +
-          esc(lead.type) +
-          " &middot; " +
-          esc(lead.date) +
+          esc(val(lead.date, "null")) +
           "</span>" +
           "</div>" +
           '<h1 class="lead-headline"><a href="' +
           esc(leadHref) +
           '">' +
-          esc(lead.title) +
+          esc(val(lead.title, "null")) +
           "</a></h1>" +
           '<p class="lead-summary">' +
-          esc(lead.summary) +
+          esc(val(lead.summary, "null")) +
           "</p>" +
           '<div class="action-row">' +
           '<a class="btn btn-red" href="' +
@@ -215,24 +221,24 @@
               '"><img src="' +
               esc(d.image) +
               '" alt="' +
-              esc(d.imageAlt) +
+              esc(d.imageAlt || "Story image") +
               '"></a>' +
               '<div class="story-meta">' +
               '<span class="kicker-teal">' +
-              esc(d.topic) +
+              esc(val(d.topic, "null")) +
               "</span>" +
               '<span class="meta-sep">/</span>' +
               '<span class="meta-date">' +
-              esc(d.date) +
+              esc(val(d.date, "null")) +
               "</span>" +
               "</div>" +
               '<h3 class="dispatch-headline"><a href="' +
               esc(href) +
               '">' +
-              esc(d.title) +
+              esc(val(d.title, "null")) +
               "</a></h3>" +
               '<p class="dispatch-summary">' +
-              esc(d.summary) +
+              esc(val(d.summary, "null")) +
               "</p>" +
               "</article>"
             );
@@ -244,17 +250,18 @@
         const wireList = filteredWire.length ? filteredWire : data.headlines;
         wireSlot.innerHTML = wireList
           .map(function (w) {
+            const href = w.url || "#wire";
             return (
               '<li class="wire-item">' +
               '<div class="wire-meta"><span class="kicker">' +
-              esc(w.topic) +
+              esc(val(w.topic, "null")) +
               '</span><span class="meta-sep">/</span><span class="meta-date">' +
-              esc(w.time) +
+              esc(val(w.time, "null")) +
               "</span></div>" +
               '<a class="wire-link" href="' +
-              esc(w.url) +
+              esc(href) +
               '">' +
-              esc(w.title) +
+              esc(val(w.title, "null")) +
               "</a>" +
               "</li>"
             );
@@ -275,23 +282,23 @@
               '<img src="' +
               esc(videoThumb(v)) +
               '" alt="' +
-              esc(v.title) +
+              esc(val(v.title, "Video placeholder")) +
               '">' +
               '<span class="video-badge">' +
               ICONS.play +
               " " +
-              esc(v.duration) +
+              esc(val(v.duration, "null")) +
               "</span>" +
               "</a>" +
               '<h3 class="video-title"><a href="' +
               esc(href) +
               '" target="_blank" rel="noopener noreferrer">' +
-              esc(v.title) +
+              esc(val(v.title, "null")) +
               "</a></h3>" +
               '<div class="video-meta">' +
-              esc(v.topic) +
+              esc(val(v.topic, "null")) +
               " &middot; " +
-              esc(v.date) +
+              esc(val(v.date, "null")) +
               "</div>" +
               "</article>"
             );
@@ -329,7 +336,6 @@
     renderContent();
   }
 
-  // Article Reader Hydration
   function initArticlePage() {
     const slot = document.getElementById("article-root");
     if (!slot) return;
@@ -341,36 +347,39 @@
         return d.slug === slug;
       }) || data.dispatches[0];
 
-    document.title = item.title + " - Nexus Report";
+    document.title = val(item.title, "Dispatch") + " - The Nexus Report";
 
     const related = data.dispatches.filter(function (d) {
       return d.slug !== item.slug;
     });
 
+    const bodyParagraphs =
+      item.body && item.body.length > 0 ? item.body : ["null"];
+
     slot.innerHTML =
       '<a class="article-back" href="/">&larr; Back to Front Page</a>' +
       '<div class="story-meta">' +
       '<span class="kicker">' +
-      esc(item.topic) +
+      esc(val(item.topic, "null")) +
       "</span>" +
       '<span class="meta-sep">/</span>' +
       '<span class="meta-date">' +
-      esc(item.type) +
+      esc(val(item.type, "null")) +
       "</span>" +
       "</div>" +
       '<h1 class="article-title">' +
-      esc(item.title) +
+      esc(val(item.title, "null")) +
       "</h1>" +
       '<p class="article-deck">' +
-      esc(item.summary) +
+      esc(val(item.summary, "null")) +
       "</p>" +
       '<div class="article-byline-bar">' +
       "<span><strong>" +
-      esc(item.byline) +
+      esc(val(item.byline, "Evan and Ammar")) +
       "</strong> &middot; " +
-      esc(item.date) +
+      esc(val(item.date, "null")) +
       " &middot; " +
-      esc(item.readTime) +
+      esc(val(item.readTime, "null")) +
       "</span>" +
       '<div class="action-row">' +
       '<button type="button" class="btn btn-outline" id="copy-link-btn">Copy Link</button>' +
@@ -382,17 +391,17 @@
       '<div class="media-frame"><img src="' +
       esc(item.image) +
       '" alt="' +
-      esc(item.imageAlt) +
+      esc(item.imageAlt || "Story image") +
       '"></div>' +
       '<div class="article-body">' +
-      item.body
+      bodyParagraphs
         .map(function (p) {
           return "<p>" + esc(p) + "</p>";
         })
         .join("") +
       "</div>" +
       '<section class="related-band">' +
-      '<h2 class="section-title" style="margin-bottom:18px;">More From Nexus Report</h2>' +
+      '<h2 class="section-title" style="margin-bottom:18px;">More From The Nexus Report</h2>' +
       '<div class="dispatches-grid">' +
       related
         .slice(0, 2)
@@ -401,17 +410,17 @@
           return (
             '<article class="dispatch-item">' +
             '<div class="story-meta"><span class="kicker-teal">' +
-            esc(r.topic) +
+            esc(val(r.topic, "null")) +
             '</span><span class="meta-sep">/</span><span class="meta-date">' +
-            esc(r.date) +
+            esc(val(r.date, "null")) +
             "</span></div>" +
             '<h3 class="dispatch-headline"><a href="' +
             esc(href) +
             '">' +
-            esc(r.title) +
+            esc(val(r.title, "null")) +
             "</a></h3>" +
             '<p class="dispatch-summary">' +
-            esc(r.summary) +
+            esc(val(r.summary, "null")) +
             "</p>" +
             "</article>"
           );

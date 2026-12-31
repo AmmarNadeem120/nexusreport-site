@@ -1,16 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>Nexus Report</title>
+    <title>The Nexus Report</title>
     <link>https://nexusreport.org/</link>
-    <description>Independent dispatches, technical reporting, and video breakdowns on AI, energy, markets, and media.</description>
+    <description>The Nexus Report, hosted by Evan and Ammar.</description>
     <language>en-us</language>
-    <item>
-      <title>Why We Are Building Nexus Report: Independent Coverage of Technology, Power, and Markets</title>
-      <link>https://nexusreport.org/article.html?slug=inaugural-note-independent-desk</link>
-      <guid>https://nexusreport.org/article.html?slug=inaugural-note-independent-desk</guid>
-      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Independent coverage of AI infrastructure, baseload power, financial markets, and digital media without corporate sponsors.</description>
-    </item>
   </channel>
 </rss>
